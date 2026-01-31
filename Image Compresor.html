@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edify Tool - Image Compressor</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f7f8;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #222831;
+    }
+
+    /* Header */
+    header {
+      background: #00adb5;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 1.6em;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    /* Navigation */
+    nav {
+      background: #393e46;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+      font-size: 0.95em;
+    }
+    nav a:hover, nav a.active { background: #00adb5; }
+
+    /* Main */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    h3 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      color: #393e46;
+      font-weight: 500;
+      line-height: 1.6;
+      font-size: 1em;
+    }
+
+    /* Tool Container */
+    .tool-container {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 100%;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .tool-container h2 {
+      color: #00adb5;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-size: 1.2em;
+    }
+    label { display: block; margin-top: 10px; font-weight: 600; font-size: 0.95em; }
+    input[type="file"], input[type="range"] {
+      width: 100%;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+    button, a.download-btn {
+      margin-top: 15px;
+      display: inline-block;
+      padding: 12px 20px;
+      background: #00adb5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+    }
+    button:hover, a.download-btn:hover { background: #007a7f; }
+
+    #preview {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 15px auto;
+      border-radius: 8px;
+    }
+
+    #sizeInfo {
+      margin-top: 15px;
+      font-size: 0.9em;
+      font-weight: 500;
+      color: #222831;
+    }
+
+    /* Cards */
+    .cards {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h3 { color: #00adb5; margin-bottom: 12px; font-size: 1.1em; }
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #00adb5;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.9em;
+    }
+    .card a:hover { background: #007a7f; }
+
+    /* Footer */
+    footer {
+      background: #222831;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 0.85em;
+      margin-top: auto;
+    }
+    footer nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 0;
+    }
+    footer nav ul li a {
+      color: #00e0eb;
+      text-decoration: none;
+      font-size: 0.9em;
+    }
+    footer nav ul li a:hover { text-decoration: underline; }
+
+    /* Responsive Tweaks */
+    @media (max-width: 768px) {
+      header { font-size: 1.4em; padding: 15px 8px; }
+      .tool-container { padding: 15px; }
+      h3 { font-size: 0.95em; }
+    }
+    @media (max-width: 500px) {
+      nav { flex-direction: column; align-items: center; }
+      nav a { width: 100%; text-align: center; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Edify Tool - Image Compressor
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Age calculator.html">Age Calculator</a>
+    <a href="photo Resizer.html" class="active">Image Compressor</a>
+    <a href="pdf editor.html">PDF Tools</a>
+    <a href="Fileconverter.html">File Converter</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <h3>Upload your image and compress it to reduce file size without losing much quality.</h3>
+
+    <div class="tool-container">
+      <h2>Image Size Compressor</h2>
+      <label for="imageInput">Select an Image:</label>
+      <input type="file" id="imageInput" accept="image/*">
+
+      <img id="preview" alt="Preview" style="display:none;">
+
+      <label for="qualitySlider">Compression Quality: 
+        <span id="qualityValue" class="font-semibold">70%</span>
+      </label>
+      <input type="range" id="qualitySlider" min="10" max="100" value="70" step="5">
+
+      <div id="sizeInfo" style="display:none;">
+        <p>Original Size: <span id="originalSize"></span></p>
+        <p>Compressed Size: <span id="compressedSize"></span></p>
+      </div>
+
+      <a id="downloadBtn" class="download-btn" style="display:none;">Download Compressed Image</a>
+    </div>
+
+    <!-- Other Tools -->
+    <div class="cards">
+      <div class="card">
+        <h3>PDF Tools</h3>
+        <p>Merge, split, and extract pages from your PDF files.</p>
+        <a href="pdf editor.html">Open Tool</a>
+      </div>
+      <div class="card">
+        <h3>Age Calculator</h3>
+        <p>Find your exact age in years, months, and days.</p>
+        <a href="Age calculator.html">Open Tool</a>
+      </div>
+      <div class="card">
+        <h3>File Converter</h3>
+        <p>Convert Word, Excel, PowerPoint, PDF, and JPG formats.</p>
+        <a href="Fileconverter.html">Open Tool</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Terms and Conditions.html">Terms and Conditions</a></li>
+        <li><a href="Privacy Policy.html">Privacy Policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <p>© 2025 Edify Tool. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const preview = document.getElementById("preview");
+    const sizeInfo = document.getElementById("sizeInfo");
+    const originalSize = document.getElementById("originalSize");
+    const compressedSize = document.getElementById("compressedSize");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const qualitySlider = document.getElementById("qualitySlider");
+    const qualityValue = document.getElementById("qualityValue");
+
+    let currentFile = null;
+
+    function compressImage(file, quality) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        preview.src = e.target.result;
+        preview.style.display = "block";
+
+        const img = new Image();
+        img.src = e.target.result;
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          const maxWidth = 800;
+          const scale = maxWidth / img.width;
+
+          canvas.width = img.width > maxWidth ? maxWidth : img.width;
+          canvas.height = img.height * (img.width > maxWidth ? scale : 1);
+
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          canvas.toBlob((blob) => {
+            compressedSize.textContent = (blob.size / 1024).toFixed(2) + " KB";
+            sizeInfo.style.display = "block";
+
+            downloadBtn.href = URL.createObjectURL(blob);
+            downloadBtn.download = "compressed.jpg";
+            downloadBtn.style.display = "inline-block";
+          }, "image/jpeg", quality);
+        };
+      };
+      reader.readAsDataURL(file);
+    }
+
+    imageInput.addEventListener("change", (event) => {
+      currentFile = event.target.files[0];
+      if (!currentFile) return;
+
+      originalSize.textContent = (currentFile.size / 1024).toFixed(2) + " KB";
+
+      compressImage(currentFile, 0.7);
+    });
+
+    qualitySlider.addEventListener("input", () => {
+      const qualityPercent = qualitySlider.value;
+      qualityValue.textContent = qualityPercent + "%";
+
+      if (currentFile) {
+        compressImage(currentFile, qualityPercent / 100);
+      }
+    });
+  </script>
+</body>
+</html>

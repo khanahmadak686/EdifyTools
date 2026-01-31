@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edify Tool</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9fafc;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      color: #00adb5;
+      font-size: 1.5rem;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    nav ul li a:hover { color: #00adb5; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(to right, #00adb5, #393e46);
+      color: white;
+    }
+    .hero h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.1rem; margin-bottom: 2rem; }
+    .hero a {
+      background: #fff;
+      color: #00adb5;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .hero a:hover { background: #00adb5; color: #fff; }
+
+    /* Tools Grid */
+    .tools {
+      padding: 3rem 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .tool-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+    }
+    .tool-card h3 { color: #00adb5; margin-bottom: 1rem; }
+    .tool-card p { font-size: 0.95rem; color: #555; margin-bottom: 1.5rem; }
+    .tool-card a {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: #00adb5;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+    .tool-card a:hover { background: #007a7f; }
+
+    /* About */
+    .about, .about-dev, .contact {
+      padding: 3rem 5%;
+      text-align: center;
+    }
+    .about h2, .about-dev h2, .contact h2 { color: #00adb5; margin-bottom: 1rem; }
+    .about p, .about-dev p, .contact p { color: #555; max-width: 700px; margin: auto; }
+
+    .about-dev { background: #f1fdfd; }
+    .about-dev img {
+      width: 150px; height: 150px; border-radius: 50%; margin-bottom: 1rem;
+      border: 3px solid #00adb5;
+    }
+    .about-dev .skills span {
+      display: inline-block; margin: 5px; padding: 5px 10px;
+      background: #00adb5; color: #fff; border-radius: 5px;
+      font-size: 0.85rem;
+    }
+    .about-dev a, .tool-card a {
+      transition: 0.3s;
+    }
+    .about-dev a {
+      display: inline-block; margin-top: 1rem;
+      background: #00adb5; color: #fff; padding: 0.6rem 1.2rem;
+      border-radius: 6px; text-decoration: none;
+    }
+    .about-dev a:hover { background: #007a7f; }
+
+    .contact a { color: #00adb5; text-decoration: none; font-weight: 500; }
+    .contact a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      background: #fff;
+      border-top: 1px solid #eee;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    footer nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 0.5rem;
+    }
+    footer nav ul li a {
+      color: #00adb5;
+      text-decoration: none;
+    }
+    footer nav ul li a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: flex-start; }
+      nav ul { flex-direction: column; gap: 10px; margin-top: 1rem; }
+      .hero h2 { font-size: 1.8rem; }
+      .hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Edify Tool</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Free Tools to Organize Your Day</h2>
+    <p>Edify Tool provides simple yet powerful tools to manage tasks, set reminders, and boost productivity.</p>
+    <a href="#tools">Start Using Tools</a>
+  </section>
+
+  <!-- Tools Grid -->
+  <section class="tools" id="tools">
+    <div class="tool-card">
+      <h3>🎂 Age Calculator</h3>
+      <p>Calculate your exact age in years, months, and days</p>
+      <a href="Age Calculator.html">Use Tool</a>
+    </div>
+    <div class="tool-card">
+      <h3>📷 Photo Resizer</h3>
+      <p>Quickly adjust the size of your images by setting custom width and height.</p>
+      <a href="photo Resizer.html">Use Tool</a>
+    </div>
+    <div class="tool-card">
+      <h3>📷 Image Compressor</h3>
+      <p>Upload your image and compress it to reduce file size without losing much quality..</p>
+      <a href="Image Compresor.html">Use Tool</a>
+    </div>
+    <div class="tool-card">
+      <h3>📑 PDF Tool</h3>
+      <p>Upload your PDF files to merge them or extract specific pages.</p>
+      <a href="pdf editor.html">Use Tool</a>
+    </div>
+    <div class="tool-card">
+      <h3>📑 PDF Size Compressor</h3>
+      <p>Upload your PDF and compress it to reduce file size while keeping it readable.</p>
+      <a href="PDF Compressor.html">Use Tool</a>
+    </div>
+    <div class="tool-card">
+      <h3>🔄 File Converter</h3>
+      <p>Convert your documents and images between Word, Excel, PowerPoint, JPG, and PDF.</p>
+      <a href="FileConverter.html">Use Tool</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>About Edify Tool</h2>
+    <p>
+      Edify Tool is your all-in-one online toolkit designed to simplify everyday digital tasks. Whether you're looking to calculate your age with precision, resize images effortlessly, or edit PDF files without hassle, Edify Tool has you covered.
+    </p>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email us at <a href="mailto:info@edifytool.com">pathanahmad760@gmail.com</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="Privacy Policy.html">Privacy Policy</a></li>
+        <li><a href="Terms and Conditions.html">Terms and Conditions</a></li>
+      </ul>
+    </nav>
+    <br>
+    <p>© 2025 Edify Tool. All rights reserved.</p>
+  </footer>
+</body>
+</html>

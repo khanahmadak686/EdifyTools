@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edify Tool - Age Calculator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #eeeeee;
+      color: #222831;
+    }
+
+    /* Header */
+    header {
+      background: #00adb5;
+      color: white;
+      padding: 15px;
+      font-size: 22px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Navigation */
+    nav {
+      background: #393e46;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 6px 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    nav a:hover, nav a.active {
+      background: #00adb5;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #393e46;
+    }
+
+    /* Tool Card */
+    .tool-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      text-align: center;
+      margin-bottom: 40px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    }
+    .tool-card label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 500;
+    }
+    .tool-card input {
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      width: 100%;
+    }
+    .tool-card button {
+      background: #00adb5;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+    .tool-card button:hover {
+      background: #007880;
+    }
+    #result, #todayDate {
+      margin-top: 15px;
+      font-weight: 500;
+      color: #393e46;
+    }
+
+    /* Tools Cards Grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+    }
+    .card h3 {
+      margin-bottom: 12px;
+      color: #00adb5;
+    }
+    .card p {
+      font-size: 14px;
+      margin-bottom: 15px;
+      color: #393e46;
+    }
+    .card a {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #00adb5;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+    .card a:hover, .card a.active {
+      background: #007880;
+    }
+
+    /* Footer */
+    footer {
+      background: #393e46;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+    footer nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+      padding: 0;
+    }
+    footer nav ul li a {
+      color: #00e0eb;
+      text-decoration: none;
+    }
+    footer nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { flex-direction: column; }
+      nav a { margin: 8px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Edify Tool - Age Calculator
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Age calculator.html" class="active">Age Calculator</a>
+    <a href="photo Resizer.html">Photo Resizer</a>
+    <a href="pdf editor.html">PDF Tools</a>
+    <a href="Fileconverter.html">File Converter</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <h3>Calculate Your Age</h3>
+
+    <!-- Calculator Tool -->
+    <div class="tool-card">
+      <div id="todayDate"></div>
+
+      <label for="dob">Enter your Date of Birth:</label>
+      <input type="date" id="dob">
+      <button onclick="calculateAge()">Calculate Age</button>
+      <div id="result"></div>
+    </div>
+
+    <!-- Other Tools -->
+    <div class="cards">
+      <div class="card">
+        <h3>Photo Resizer</h3>
+        <p>Resize images to any dimensions you need instantly.</p>
+        <a href="photo Resizer.html">Open Tool</a>
+      </div>
+      <div class="card">
+        <h3>Image Compressor</h3>
+        <p>Upload your image and compress it to reduce file size without losing much quality.</p>
+        <a href="Image Compresor.html">Open Tool</a>
+      </div>
+      <div class="card">
+        <h3>PDF Tools</h3>
+        <p>Merge multiple PDFs or extract specific pages from them.</p>
+        <a href="pdf editor.html">Open Tool</a>
+      </div>
+      <div class="card">
+        <h3>File Converter</h3>
+        <p>Convert between Word, Excel, PowerPoint, PDF, and JPG formats.</p>
+        <a href="Fileconverter.html">Open Tool</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Terms and Conditions.html">Terms and Conditions</a></li>
+        <li><a href="Privacy Policy.html">Privacy Policy</a></li>
+        <li><a href="index.html">Contact</a></li>
+      </ul>
+    </nav>
+    <p>© 2025 Edify Tool. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Show today's date automatically
+    window.onload = () => {
+      const today = new Date();
+      document.getElementById("todayDate").innerText =
+        `📅 Today’s Date: ${today.toDateString()}`;
+    };
+
+    // Calculate Age
+    function calculateAge() {
+      const dob = document.getElementById("dob").value;
+      if (!dob) {
+        document.getElementById("result").innerText = "⚠️ Please select your date of birth.";
+        return;
+      }
+      const birthDate = new Date(dob);
+      const today = new Date();
+      let ageYears = today.getFullYear() - birthDate.getFullYear();
+      let ageMonths = today.getMonth() - birthDate.getMonth();
+      let ageDays = today.getDate() - birthDate.getDate();
+
+      if (ageDays < 0) {
+        ageMonths--;
+        ageDays += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      }
+      if (ageMonths < 0) {
+        ageYears--;
+        ageMonths += 12;
+      }
+
+      document.getElementById("result").innerText =
+        `🎉 You are ${ageYears} years, ${ageMonths} months, and ${ageDays} days old.`;
+    }
+  </script>
+</body>
+</html>

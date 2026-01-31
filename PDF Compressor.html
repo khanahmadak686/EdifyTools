@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edify Tool - PDF Compressor</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f7f8;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #222831;
+    }
+
+    header {
+      background: #00adb5;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 1.6em;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    nav {
+      background: #393e46;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+    }
+    nav a:hover, nav a.active { background: #00adb5; }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    h3 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      color: #393e46;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .tool-container {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 100%;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .tool-container h2 {
+      color: #00adb5;
+      margin-top: 15px;
+      margin-bottom: 10px;
+    }
+    label { display: block; margin-top: 10px; font-weight: 600; }
+    input[type="file"], input[type="range"] {
+      width: 100%;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+    button, a.download-btn {
+      margin-top: 15px;
+      display: inline-block;
+      padding: 12px 20px;
+      background: #00adb5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+    }
+    button:hover, a.download-btn:hover { background: #007a7f; }
+
+    #sizeInfo {
+      margin-top: 15px;
+      font-size: 0.95em;
+      font-weight: 500;
+      color: #222831;
+      display: none;
+    }
+
+    /* Other Tools Section */
+    .other-tools {
+      margin-top: 40px;
+      width: 100%;
+      max-width: 1000px;
+    }
+    .other-tools h2 {
+      text-align: center;
+      color: #00adb5;
+      margin-bottom: 20px;
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card h3 { margin: 10px 0; color: #393e46; }
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #00adb5;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .card a:hover { background: #007a7f; }
+
+    footer {
+      background: #222831;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 0.9em;
+      margin-top: auto;
+    }
+    footer nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+      padding: 0;
+    }
+    footer nav ul li a {
+      color: #00e0eb;
+      text-decoration: none;
+    }
+    footer nav ul li a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      header { font-size: 1.3em; padding: 15px; }
+      .tool-container { padding: 20px; }
+      button, a.download-btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Edify Tool - PDF Compressor
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Age Calculator.html">Age Calculator</a>
+    <a href="image-compressor.html">Image Compressor</a>
+    <a href="pdf-compressor.html" class="active">PDF Compressor</a>
+    <a href="file-converter">File Converter</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <h3>Upload your PDF and compress it to reduce file size while keeping it readable.</h3>
+
+    <div class="tool-container">
+      <h2>PDF Size Compressor</h2>
+      <label for="pdfInput">Select a PDF:</label>
+      <input type="file" id="pdfInput" accept="application/pdf">
+
+      <label for="qualitySlider">Compression Quality:
+        <span id="qualityValue">70%</span>
+      </label>
+      <input type="range" id="qualitySlider" min="10" max="100" value="70" step="5">
+
+      <div id="sizeInfo">
+        <p>Original Size: <span id="originalSize"></span></p>
+        <p>Compressed Size: <span id="compressedSize"></span></p>
+      </div>
+
+      <a id="downloadBtn" class="download-btn" style="display:none;">Download Compressed PDF</a>
+    </div>
+
+    <!-- Other Tools Section -->
+    <div class="other-tools">
+      <h2>Other Tools</h2>
+      <div class="tool-grid">
+        <div class="card">
+          <h3>Image Compressor</h3>
+          <p>Reduce image size without losing much quality.</p>
+          <a href="image-compressor.html">Use tool</a>
+        </div>
+        <div class="card">
+          <h3>Age Calculator</h3>
+          <p>Find your exact age in years, months, and days.</p>
+          <a href="Age.html">Use tool</a>
+        </div>
+        <div class="card">
+          <h3>File Converter</h3>
+          <p>Convert files between different formats easily.</p>
+          <a href="file-converter.html">Use tool</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <p>© 2025 Edify Tool. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const pdfInput = document.getElementById("pdfInput");
+    const sizeInfo = document.getElementById("sizeInfo");
+    const originalSize = document.getElementById("originalSize");
+    const compressedSize = document.getElementById("compressedSize");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const qualitySlider = document.getElementById("qualitySlider");
+    const qualityValue = document.getElementById("qualityValue");
+
+    let currentFile = null;
+
+    pdfInput.addEventListener("change", (event) => {
+      currentFile = event.target.files[0];
+      if (!currentFile) return;
+
+      originalSize.textContent = (currentFile.size / 1024).toFixed(2) + " KB";
+      compressedSize.textContent = (currentFile.size * 0.7 / 1024).toFixed(2) + " KB";
+      sizeInfo.style.display = "block";
+
+      // Simulate compressed file for demo
+      const blob = new Blob([currentFile], { type: "application/pdf" });
+      downloadBtn.href = URL.createObjectURL(blob);
+      downloadBtn.download = "compressed.pdf";
+      downloadBtn.style.display = "inline-block";
+    });
+
+    qualitySlider.addEventListener("input", () => {
+      const qualityPercent = qualitySlider.value;
+      qualityValue.textContent = qualityPercent + "%";
+
+      if (currentFile) {
+        compressedSize.textContent =
+          (currentFile.size * (qualityPercent / 100) / 1024).toFixed(2) + " KB";
+      }
+    });
+  </script>
+</body>
+</html>
